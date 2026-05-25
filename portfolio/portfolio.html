@@ -3,240 +3,339 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Завдання 3 - Сайт-візитка</title>
-
+  <title>Завдання 3 - Портфоліо Єгора</title>
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../style.css">
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #333333;
+      padding-top: 2rem;
+    }
+
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #dee2e6;
+      padding: 2rem 0;
+      margin-bottom: 2rem;
+      border-radius: 8px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #212529;
+    }
+
+    .btn-back {
+      padding: 6px 12px;
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #6c757d;
+      border: 1px solid #ced4da;
+      text-decoration: none !important;
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+    
+    .btn-back:hover {
+      background-color: #e9ecef;
+      color: #212529;
+    }
+
+    /* Навігація вкладками */
+    .nav-tabs-custom {
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #dee2e6;
+    }
+
+    .nav-tabs-custom .nav-link {
+      color: #495057;
+      font-weight: bold;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 20px;
+      transition: all 0.2s;
+    }
+
+    .nav-tabs-custom .nav-link:hover {
+      border-color: transparent;
+      color: #007bff;
+    }
+
+    .nav-tabs-custom .nav-link.active {
+      color: #007bff;
+      background-color: transparent;
+      border-bottom: 2px solid #007bff;
+    }
+
+    /* Контент вкладок */
+    .tab-content-custom {
+      background-color: #ffffff;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 30px;
+      min-height: 300px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #212529;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #e9ecef;
+      padding-bottom: 10px;
+    }
+
+    /* Картки портфоліо */
+    .project-card {
+      background-color: #ffffff;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 20px;
+      height: 100%;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: #007bff;
+    }
+
+    .project-tag {
+      font-size: 0.8rem;
+      color: #007bff;
+      font-weight: bold;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #212529;
+      margin-bottom: 8px;
+    }
+
+    .btn-link-custom {
+      color: #007bff;
+      font-weight: bold;
+      text-decoration: none !important;
+      font-size: 0.9rem;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .btn-link-custom:hover {
+      color: #0056b3;
+    }
+
+    /* Нотатки розробника */
+    .info-box {
+      background-color: #f1f3f5;
+      border-radius: 6px;
+      padding: 15px;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      border-left: 4px solid #6c757d;
+    }
+
+    .goals-box {
+      background-color: #d4edda;
+      border: 1px solid #c3e6cb;
+      border-left: 4px solid #28a745;
+      border-radius: 6px;
+      padding: 15px;
+      margin-top: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Форма */
+    .form-control-custom {
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+
+    .btn-submit {
+      background-color: #343a40;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 4px;
+    }
+
+    .btn-submit:hover {
+      background-color: #212529;
+    }
+  </style>
 </head>
 <body>
 
-  <nav class="navbar navbar-expand-md navbar-dark bg-dark">
-    <div class="container">
+  <div class="container mb-5">
+    
+    <header class="text-center shadow-sm">
+      <a href="../index.html" class="btn-back">
+        Назад на головну
+      </a>
+      <h1>Портфоліо Єгора</h1>
+      <p class="text-muted mb-0">Приклад використання Bootstrap Tabs для переходу між розділами сайту-візитки</p>
+    </header>
 
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainMenu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+    <!-- Вкладки навігації (Tabs) -->
+    <ul class="nav nav-tabs nav-tabs-custom justify-content-center" id="portfolioTab" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active" id="about-tab" data-toggle="tab" href="#about" role="tab" aria-controls="about" aria-selected="true">Про мене</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="skills-tab" data-toggle="tab" href="#skills" role="tab" aria-controls="skills" aria-selected="false">Навички</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="projects-tab" data-toggle="tab" href="#projects" role="tab" aria-controls="projects" aria-selected="false">Портфоліо</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="contacts-tab" data-toggle="tab" href="#contacts" role="tab" aria-controls="contacts" aria-selected="false">Контакти</a>
+      </li>
+    </ul>
 
-      <div class="collapse navbar-collapse" id="mainMenu">
-        <ul class="navbar-nav ml-auto">
-
-          <li class="nav-item">
-            <a class="nav-link" href="#about">Про мене</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="#skills">Навички</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="#portfolio">Портфоліо</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="#contacts">Контакти</a>
-          </li>
-
-        </ul>
+    <!-- Вміст вкладок (Tab Content) -->
+    <div class="tab-content tab-content-custom" id="portfolioTabContent">
+      
+      <!-- Вкладка 1: Про мене -->
+      <div class="tab-pane fade show active" id="about" role="tabpanel" aria-labelledby="about-tab">
+        <h2 class="section-title">Про мене</h2>
+        <p>
+          Привіт! Мене звати Єгор. Я студент і навчаюся створювати адаптивні сайти за допомогою HTML, CSS, JavaScript та Bootstrap.
+        </p>
+        <p>
+          Це завдання присвячене вивченню динамічних компонентів Bootstrap 4. Замість класичного довгого скролінгу сторінки, я реалізував переходи між секціями через вкладки (Tabs). Це дозволяє зберегти простір екрана та зробити взаємодію з сайтом більш зручною.
+        </p>
+        <div class="info-box">
+          <strong>Примітка автора:</strong> Використання вкладок дозволяє структурувати інформацію за темами. Користувач може легко отримати доступ до потрібного розділу без необхідності гортати всю сторінку вниз.
+        </div>
       </div>
-    </div>
-  </nav>
 
-  <header class="portfolio-header text-white text-center">
-    <div class="container">
-      <h1>Ім'я Прізвище</h1>
-      <p class="lead">Веброзробник-початківець</p>
-      <a href="#contacts" class="btn btn-primary">Зв'язатися зі мною</a>
-    </div>
-  </header>
+      <!-- Вкладка 2: Навички -->
+      <div class="tab-pane fade" id="skills" role="tabpanel" aria-labelledby="skills-tab">
+        <h2 class="section-title">Мої навички</h2>
+        <p class="text-muted">Технології, які я опанував під час виконання лабораторних робіт:</p>
+        
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <h5>HTML5 &amp; Семантика</h5>
+            <p class="text-muted" style="font-size: 0.9rem;">Побудова правильної структури сторінок сайту з використанням семантичних тегів для кращого сприйняття пошуковими роботами.</p>
+          </div>
+          <div class="col-md-6 mb-3">
+            <h5>CSS3 &amp; Адаптивність</h5>
+            <p class="text-muted" style="font-size: 0.9rem;">Стилізація елементів, налаштування колірної схеми сайту, робота з шрифтами та створення адаптивних медіа-запитів.</p>
+          </div>
+          <div class="col-md-6 mb-3">
+            <h5>Bootstrap 4 Framework</h5>
+            <p class="text-muted" style="font-size: 0.9rem;">Використання готової сітки (Grid System), робота з контейнерами, кнопками, картками та динамічними вкладками (Tabs).</p>
+          </div>
+          <div class="col-md-6 mb-3">
+            <h5>JavaScript Basics</h5>
+            <p class="text-muted" style="font-size: 0.9rem;">Написання простих скриптів для взаємодії з користувачем, обробки подій кліків та валідації полів введення.</p>
+          </div>
+        </div>
+      </div>
 
-  <section id="about" class="py-5">
-    <div class="container">
-      <div class="row align-items-center">
+      <!-- Вкладка 3: Портфоліо (Роботи) -->
+      <div class="tab-pane fade" id="projects" role="tabpanel" aria-labelledby="projects-tab">
+        <h2 class="section-title">Виконані роботи</h2>
+        <p class="text-muted">Тут представлені проекти, які демонструють навички верстки та розробки інтерфейсів:</p>
+        
+        <div class="row">
+          <!-- Проект 1 -->
+          <div class="col-md-4 mb-3">
+            <div class="project-card">
+              <span class="project-tag">Інтернет-магазин</span>
+              <h5 class="project-title">Сайт крафтових сирів</h5>
+              <p class="text-muted" style="font-size: 0.85rem; mb-0;">
+                Каталог продукції, форма замовлення та детальний опис унікальних товарів.
+              </p>
+              <a href="#" class="btn-link-custom">Переглянути роботу →</a>
+            </div>
+          </div>
 
-        <div class="col-md-4 text-center mb-4 mb-md-0">
-          <img
-            src="https://via.placeholder.com/300"
-            alt="Фото"
-            class="img-fluid rounded-circle profile-photo"
-          >
+          <!-- Проект 2 -->
+          <div class="col-md-4 mb-3">
+            <div class="project-card">
+              <span class="project-tag">Екологія</span>
+              <h5 class="project-title">Екологічний навігатор</h5>
+              <p class="text-muted" style="font-size: 0.85rem; mb-0;">
+                Проект веб-додатка для прокладання зелених маршрутів та розрахунку екологічного сліду.
+              </p>
+              <a href="#" class="btn-link-custom">Переглянути роботу →</a>
+            </div>
+          </div>
+
+          <!-- Проект 3 -->
+          <div class="col-md-4 mb-3">
+            <div class="project-card">
+              <span class="project-tag">Органайзер</span>
+              <h5 class="project-title">Таск-менеджер</h5>
+              <p class="text-muted" style="font-size: 0.85rem; mb-0;">
+                Планувальник завдань для студентів з можливістю відстеження дедлайнів лабораторних робіт.
+              </p>
+              <a href="#" class="btn-link-custom">Переглянути роботу →</a>
+            </div>
+          </div>
         </div>
 
-        <div class="col-md-8">
-          <h2>Про мене</h2>
-          <p>
-            Це приклад адаптивної сторінки-візитки, створеної за допомогою Bootstrap.
-            У ній використано контейнери, сітку, картки, кнопки, навігацію та форму.
+        <div class="goals-box">
+          <h4 class="goals-title">Мої плани у навчанні</h4>
+          <p class="goals-text">
+            Найближчим часом я хочу розширити свої знання та вивчити бібліотеку React.js для створення складніших інтерфейсів з динамічним оновленням даних.
           </p>
-          <p>
-            Сторінка автоматично підлаштовується під різні розміри екрана:
-            комп'ютер, планшет або смартфон.
-          </p>
         </div>
-
       </div>
-    </div>
-  </section>
 
-  <section id="skills" class="py-5 bg-light">
-    <div class="container">
-      <h2 class="text-center mb-4">Навички</h2>
-
-      <div class="row">
-
-        <div class="col-md-3 col-sm-6 mb-4">
-          <div class="card text-center h-100">
-            <div class="card-body">
-              <h5 class="card-title">HTML</h5>
-              <p class="card-text">
-                Структурування вебсторінок за допомогою семантичних тегів.
-              </p>
+      <!-- Вкладка 4: Контакти -->
+      <div class="tab-pane fade" id="contacts" role="tabpanel" aria-labelledby="contacts-tab">
+        <h2 class="section-title">Зворотний зв'язок</h2>
+        
+        <div class="row">
+          <div class="col-md-5 mb-4">
+            <h5>Мої контакти</h5>
+            <p class="text-muted">Зв'яжіться зі мною будь-яким зручним для вас способом:</p>
+            <div class="mt-3">
+              <p class="mb-1"><strong>Email:</strong> <a href="mailto:egor@gmail.com">egor@gmail.com</a></p>
+              <p class="mb-1"><strong>Телефон:</strong> +380 97 000 00 00</p>
+              <p class="mb-1"><strong>Місто:</strong> м. Хмельницький</p>
             </div>
           </div>
-        </div>
-
-        <div class="col-md-3 col-sm-6 mb-4">
-          <div class="card text-center h-100">
-            <div class="card-body">
-              <h5 class="card-title">CSS</h5>
-              <p class="card-text">
-                Стилізація сторінок: кольори, шрифти, відступи, анімації.
-              </p>
-            </div>
+          
+          <div class="col-md-7">
+            <h5>Надіслати повідомлення</h5>
+            <form>
+              <div class="form-group mb-2">
+                <input type="text" class="form-control form-control-custom" placeholder="Ваше ім'я" required>
+              </div>
+              <div class="form-group mb-2">
+                <input type="email" class="form-control form-control-custom" placeholder="Ваш email" required>
+              </div>
+              <div class="form-group mb-3">
+                <textarea class="form-control form-control-custom" rows="3" placeholder="Ваше повідомлення" required></textarea>
+              </div>
+              <button type="submit" class="btn-submit">Відправити</button>
+            </form>
           </div>
         </div>
-
-        <div class="col-md-3 col-sm-6 mb-4">
-          <div class="card text-center h-100">
-            <div class="card-body">
-              <h5 class="card-title">Bootstrap</h5>
-              <p class="card-text">
-                Швидка адаптивна верстка за допомогою готових класів.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-3 col-sm-6 mb-4">
-          <div class="card text-center h-100">
-            <div class="card-body">
-              <h5 class="card-title">JavaScript</h5>
-              <p class="card-text">
-                Додавання інтерактивності та динаміки на сторінках.
-              </p>
-            </div>
-          </div>
-        </div>
-
       </div>
+
     </div>
-  </section>
 
-  <section id="portfolio" class="py-5">
-    <div class="container">
-      <h2 class="text-center mb-4">Портфоліо</h2>
+  </div>
 
-      <div class="row">
-
-        <div class="col-md-4 mb-4">
-          <div class="card h-100">
-            <img
-              src="https://via.placeholder.com/400x250"
-              class="card-img-top"
-              alt="Проєкт 1"
-            >
-            <div class="card-body">
-              <h5 class="card-title">Проєкт 1</h5>
-              <p class="card-text">
-                Простий сайт-візитка, створений за допомогою HTML, CSS і Bootstrap.
-              </p>
-              <a href="#" class="btn btn-outline-dark">Переглянути</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4">
-          <div class="card h-100">
-            <img
-              src="https://via.placeholder.com/400x250"
-              class="card-img-top"
-              alt="Проєкт 2"
-            >
-            <div class="card-body">
-              <h5 class="card-title">Проєкт 2</h5>
-              <p class="card-text">
-                Адаптивна сторінка з використанням Bootstrap Grid System.
-              </p>
-              <a href="#" class="btn btn-outline-dark">Переглянути</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4">
-          <div class="card h-100">
-            <img
-              src="https://via.placeholder.com/400x250"
-              class="card-img-top"
-              alt="Проєкт 3"
-            >
-            <div class="card-body">
-              <h5 class="card-title">Проєкт 3</h5>
-              <p class="card-text">
-                Макет сторінки-портфоліо з блоками про автора, навички та контакти.
-              </p>
-              <a href="#" class="btn btn-outline-dark">Переглянути</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
+  <footer class="text-center py-3 border-top mt-5 bg-white">
+    <div class="container text-muted" style="font-size: 0.85rem;">
+      Лабораторна робота №7 — Виконав студент Єгор
     </div>
-  </section>
-
-  <section id="contacts" class="py-5 bg-light">
-    <div class="container">
-      <h2 class="text-center mb-4">Контакти</h2>
-
-      <div class="row">
-
-        <div class="col-md-6 mb-4">
-          <h4>Зв'язок</h4>
-          <p><strong>Email:</strong> egor@gmail.com</p>
-          <p><strong>Телефон:</strong> +380 00 000 00 00</p>
-          <p><strong>Місто:</strong> Хмельницький</p>
-        </div>
-
-        <div class="col-md-6">
-          <form>
-
-            <div class="form-group">
-              <label for="name">Ваше ім'я</label>
-              <input type="text" class="form-control" id="name" placeholder="Введіть ім'я">
-            </div>
-
-            <div class="form-group">
-              <label for="email">Ваш email</label>
-              <input type="email" class="form-control" id="email" placeholder="Введіть email">
-            </div>
-
-            <div class="form-group">
-              <label for="message">Повідомлення</label>
-              <textarea class="form-control" id="message" rows="4" placeholder="Введіть повідомлення"></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-dark">Надіслати</button>
-
-          </form>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <footer class="bg-dark text-white text-center p-3">
-    <p class="mb-0">
-      © 2026 Сайт-візитка. Практична робота №7.
-    </p>
   </footer>
 
   <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>

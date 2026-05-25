@@ -3,45 +3,199 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Завдання 4 - Картка-візитка</title>
-
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../style.css">
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f3f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .btn-back {
+      padding: 6px 12px;
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #6c757d;
+      border: 1px solid #ced4da;
+      text-decoration: none !important;
+      display: inline-block;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 0.85rem;
+    }
+    
+    .btn-back:hover {
+      background-color: #e9ecef;
+      color: #212529;
+    }
+
+    .custom-card {
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 380px;
+      width: 100%;
+      background-color: #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header-simple {
+      background-color: #343a40;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .custom-card h1 {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .custom-card .sub-title {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 0;
+    }
+
+    .card-body-custom {
+      padding: 20px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #007bff;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .bio-text {
+      color: #495057;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      margin-bottom: 15px;
+    }
+
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .skill-chip {
+      background-color: #e9ecef;
+      color: #495057;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      margin-right: 6px;
+      margin-bottom: 6px;
+      border: 1px solid #dee2e6;
+    }
+
+    .contact-block {
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 15px;
+      font-size: 0.85rem;
+    }
+
+    .btn-action-custom {
+      background-color: #343a40;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 4px;
+      width: 100%;
+      text-decoration: none !important;
+      display: inline-block;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .btn-action-custom:hover {
+      background-color: #212529;
+      color: #ffffff;
+    }
+
+    .card-footer-custom {
+      background-color: #f8f9fa;
+      border-top: 1px solid #dee2e6;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #6c757d;
+    }
+  </style>
 </head>
 <body>
 
-  <main class="container mt-5 mb-5">
+  <a href="../index.html" class="btn-back">
+    Назад на головну
+  </a>
 
-    <div class="card">
-      <div class="card-header bg-dark text-white text-center">
-        <h1>Картка-візитка</h1>
+  <main class="w-100 d-flex justify-content-center">
+
+    <div class="custom-card">
+      
+      <!-- Проста шапка -->
+      <div class="card-header-simple">
+        <h1>Єгор</h1>
+        <p class="sub-title">Frontend-розробник-початківець</p>
       </div>
 
-      <div class="card-body">
+      <!-- Основний контент -->
+      <div class="card-body-custom">
 
-        <h2>Про мене</h2>
-        <p>
-          Мене звати Іван. Я студент і вивчаю вебтехнології та Bootstrap.
+        <!-- Про мене -->
+        <span class="section-label">Про мене</span>
+        <p class="bio-text">
+          Я студент і навчаюся розробляти адаптивні інтерфейси за допомогою HTML, CSS, JavaScript та фреймворку Bootstrap 4.
         </p>
 
-        <h2>Мої навички</h2>
-        <ul class="list-group mb-3">
-          <li class="list-group-item">HTML</li>
-          <li class="list-group-item">CSS</li>
-          <li class="list-group-item">Bootstrap</li>
-          <li class="list-group-item">JavaScript</li>
-        </ul>
+        <!-- Навички у вигляді чіпсів -->
+        <span class="section-label">Навички</span>
+        <div class="skills-container">
+          <span class="skill-chip">HTML5</span>
+          <span class="skill-chip">CSS3</span>
+          <span class="skill-chip">Bootstrap 4</span>
+          <span class="skill-chip">JavaScript</span>
+        </div>
 
-        <h2>Контакти</h2>
-        <p>Email: egor@gmail.com</p>
+        <!-- Спеціалізація та нотатка розробника -->
+        <span class="section-label">Поточний напрямок</span>
+        <p class="bio-text" style="font-size: 0.85rem; font-style: italic; color: #6c757d;">
+          "Наразі я зосереджений на розробці простих адаптивних інтерфейсів. Приділяю увагу структурі коду та правильному використанню сіток сімейства Bootstrap."
+        </p>
 
-        <a href="#" class="btn btn-dark">Написати мені</a>
+        <!-- Контакти -->
+        <span class="section-label">Контакти</span>
+        <div class="contact-block">
+          <div><strong>Email:</strong> <a href="mailto:egor@gmail.com" class="text-primary">egor@gmail.com</a></div>
+          <div class="mt-1"><strong>Локація:</strong> м. Хмельницький</div>
+        </div>
+
+        <a href="mailto:egor@gmail.com" class="btn-action-custom">
+          Надіслати листа
+        </a>
 
       </div>
 
-      <div class="card-footer text-center text-muted">
-        Практична робота №7
+      <!-- Футер картки -->
+      <div class="card-footer-custom">
+        Практична робота №7 • Завдання 4
       </div>
     </div>
 

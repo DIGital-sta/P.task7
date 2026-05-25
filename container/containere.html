@@ -3,44 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Завдання 1 - Контейнери Bootstrap</title>
-
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../style.css">
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #333333;
+    }
+    
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #dee2e6;
+      padding: 2.5rem 1rem !important;
+      margin-bottom: 2rem;
+    }
+    
+    h1 {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #212529;
+    }
+    
+    .btn-back {
+      padding: 6px 12px;
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #6c757d;
+      border: 1px solid #ced4da;
+      text-decoration: none !important;
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+    
+    .btn-back:hover {
+      background-color: #e9ecef;
+      color: #212529;
+    }
+
+    .custom-box {
+      background-color: #ffffff;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 20px;
+    }
+    
+    .note-box {
+      background-color: #fff3cd;
+      border: 1px solid #ffeeba;
+      border-left: 4px solid #ffc107;
+      border-radius: 4px;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+    .note-box h4 {
+      color: #856404;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .note-box p {
+      color: #856404;
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+  </style>
 </head>
 <body>
 
-  <header class="bg-light text-center py-5">
+  <header class="text-center">
     <div class="container">
+      <a href="../index.html" class="btn-back">
+        Назад на головну
+      </a>
       <h1>Контейнери Bootstrap</h1>
-      <p class="text-muted">Демонстрація різних типів контейнерів</p>
+      <p class="text-muted mb-0">Приклад використання контейнерів для адаптивного розміщення елементів</p>
     </div>
   </header>
 
-  <main class="mb-5">
+  <main class="container">
 
-    <div class="container p-3 my-3 border bg-white">
-      <h2>Звичайний контейнер</h2>
-      <p class="text-muted mb-0">Фіксована ширина, центрується на сторінці.</p>
+    <!-- 1. Звичайний контейнер -->
+    <div class="custom-box p-4 my-3">
+      <h2 class="h5 font-weight-bold text-dark mb-2">Звичайний контейнер (.container)</h2>
+      <p class="mb-0 text-muted">
+        Цей блок має фіксовану ширину, яка змінюється в залежності від розміру екрана, та завжди центрується по горизонталі.
+      </p>
     </div>
 
-    <div class="container p-3 my-3 bg-dark text-white">
-      <h2>Темний контейнер</h2>
-      <p class="mb-0">Темний фон, білий текст.</p>
+    <!-- 2. Темний контейнер -->
+    <div class="custom-box p-4 my-3 bg-dark text-white" style="border: none;">
+      <h2 class="h5 font-weight-bold mb-2">Темний контейнер (.container.bg-dark)</h2>
+      <p class="mb-0 text-light" style="opacity: 0.8;">
+        Використовує темний фон та білий текст для відображення важливих логів або коду.
+      </p>
     </div>
 
-    <div class="container p-3 my-3 bg-primary text-white">
-      <h2>Синій контейнер</h2>
-      <p class="mb-0">Використовує клас <code>bg-primary</code>.</p>
+    <!-- 3. Синій контейнер -->
+    <div class="custom-box p-4 my-3 bg-primary text-white" style="border: none;">
+      <h2 class="h5 font-weight-bold mb-2">Синій контейнер (.bg-primary)</h2>
+      <p class="mb-0 text-light" style="opacity: 0.9;">
+        Використовує стандартний синій колір Bootstrap для акцентування уваги.
+      </p>
     </div>
 
-    <div class="container-fluid p-3 my-3 bg-secondary text-white">
-      <h2>Контейнер на всю ширину</h2>
-      <p class="mb-0">Розтягується на всю ширину вікна браузера.</p>
+    <!-- 4. Контейнер на всю ширину -->
+    <div class="custom-box p-4 my-3 bg-secondary text-white-50" style="border: none;">
+      <h2 class="h5 font-weight-bold text-white mb-2">Контейнер на всю ширину (.container-fluid)</h2>
+      <p class="mb-0 text-light" style="opacity: 0.8;">
+        Цей контейнер завжди займає 100% ширини екрана, незалежно від типу пристрою.
+      </p>
+    </div>
+
+    <!-- Нотатка від студента -->
+    <div class="note-box">
+      <h4>Висновок автора роботи</h4>
+      <p>
+        Під час цієї лабораторної роботи я вивчив роботу контейнерів у Bootstrap 4. Головна різниця полягає у тому, що клас <code>.container</code> обмежує максимальну ширину контенту на великих екранах, тоді як <code>.container-fluid</code> завжди розтягується на всю ширину вікна.
+      </p>
     </div>
 
   </main>
+
+  <footer class="text-center py-3 border-top mt-5 bg-white">
+    <div class="container text-muted" style="font-size: 0.85rem;">
+      Лабораторна робота №7 — Виконав студент Єгор
+    </div>
+  </footer>
 
 </body>
 </html>
